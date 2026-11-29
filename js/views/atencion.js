@@ -26,7 +26,7 @@ export function mount(root) {
       <section class="panel panel-dark person" aria-label="Lo que dice la persona">
         <div class="row-between">
           <h2 class="eyebrow on-dark">LA PERSONA DICE</h2>
-          <span class="status on-dark" id="rec-state"><span class="dot"></span>Esperando señas</span>
+          <span class="status on-dark" id="rec-state"><span class="dot"></span><span class="status-text">Esperando señas</span></span>
         </div>
         ${cameraView()}
         <div class="banner banner-warn" id="model-banner" hidden></div>
@@ -158,7 +158,7 @@ export function mount(root) {
 
   const offState = recognizer.on('state', (st) => {
     renderModel();
-    if (STATE_TEXT[st]) $('#rec-state', root).innerHTML = `<span class="dot ${st === 'reconociendo' || st === 'analizando' ? 'live' : ''}"></span>${STATE_TEXT[st]}`;
+    if (STATE_TEXT[st]) $('#rec-state', root).innerHTML = `<span class="dot ${st === 'reconociendo' || st === 'analizando' ? 'live' : ''}"></span><span class="status-text">${STATE_TEXT[st]}</span>`;
   });
   const offSign = recognizer.on('sign', ({ label, phrase }) => {
     if (session.addSign(label, phrase) === 'repeat') {

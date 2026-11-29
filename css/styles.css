@@ -178,6 +178,12 @@ html.high-contrast .icon-btn-dark { border: 2px solid #fff; }
 .person { flex: 0 0 40%; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .person .cam { aspect-ratio: 16 / 9; flex-shrink: 0; min-height: 0; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
+/* El estado cambia de texto («Esperando señas» / «Reconociendo señas…»): siempre en una línea,
+   para que la cámara no salte al cambiar. */
+.status { white-space: nowrap; min-width: 0; flex-shrink: 1; }
+.status .dot { flex-shrink: 0; }
+.status-text { overflow: hidden; text-overflow: ellipsis; }
+.person .row-between .eyebrow { white-space: nowrap; flex-shrink: 0; }
 .status.on-dark { color: var(--on-dark-muted); }
 .person-text-row { display: flex; align-items: flex-start; gap: 14px; }
 .person-actions { display: flex; flex-direction: column; gap: 10px; }
@@ -323,7 +329,14 @@ html.high-contrast .toggle[aria-pressed='true'] { background: #000; color: #fff;
   .fin-card { padding: 32px 20px; }
 }
 @media (max-width: 560px) {
+  .panel { padding: 20px; }
+  .status { font-size: 14px; }
   .quick-grid, .fallback-grid { grid-template-columns: 1fr; }
   .respond-phrases { grid-template-columns: 1fr; }
   .brand-name { font-size: 22px; }
+}
+/* Teléfonos muy angostos: el estado va siempre en su propia línea (en ambos estados),
+   así se lee completo y la cámara tampoco se mueve. */
+@media (max-width: 380px) {
+  .person .row-between { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
