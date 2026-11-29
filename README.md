@@ -17,6 +17,12 @@ Pruebas de la lógica (sin navegador):
 npm test
 ```
 
+## Integración continua y despliegue
+
+- **GitHub Actions** (`.github/workflows/ci.yml`): ejecuta `npm test` en cada pull request hacia `main` y en cada push a `main`. El check se llama `test`; la rama `main` está protegida para que un cambio solo se una con ese check en verde y la aprobación de otro integrante.
+- **Vercel** (`vercel.json`): publica la app como sitio estático, sin compilar, con HTTPS (necesario para la cámara). Cada pull request genera una vista previa y cada cambio en `main` se publica solo. En cada despliegue, la versión del service worker se reemplaza por el commit, para que los navegadores descarguen la versión nueva.
+- **Prueba de humo** después de cada despliegue: abrir el enlace, hacer la seña «Hola» y comprobar que aparece en texto y voz en menos de 1,5 s. Si falla, se vuelve a la versión anterior desde Vercel.
+
 ## Cómo agregar las señas entrenadas
 
 1. Entrena las señas en `senalink-spike` (`npm run dev`) y exporta el modelo (Aún tenemos el spike en local, no subido a repositorio por ahora)
